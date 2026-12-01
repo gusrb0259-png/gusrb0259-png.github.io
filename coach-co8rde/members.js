@@ -8,5 +8,6 @@ window.COACH_MEMBERS = [
   "heeran-bh16wb",
   "eunjeong-tojo9l",
   "jihye-693h3o",
-  "sohee-o8qtjv"
+  "sohee-o8qtjv",
+  "minkyung-28f0xc"
 ];
