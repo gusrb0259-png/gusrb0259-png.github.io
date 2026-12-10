@@ -9,6 +9,12 @@ window.MEMBER = {
   },
   "notices": [
     {
+      "date": "2026. 12. 10",
+      "title": "원레그 데드리프트 자세 복습지가 올라왔어요",
+      "body": "엉덩이를 뒤로 빼면서 상체와 뒷다리가 한 줄로! 덤벨은 디딤다리 가까이.",
+      "link": "forms"
+    },
+    {
       "date": "2026. 11. 19",
       "title": "덤벨 숄더 프레스 자세 복습지가 올라왔어요",
       "body": "등은 등받이에 붙이고, 덤벨을 귀 옆에서 머리 위로 곧게! 내릴 땐 천천히.",
@@ -34,6 +40,36 @@ window.MEMBER = {
   ],
   "next_class": null,
   "forms": [
+    {
+      "id": "oneleg-dl",
+      "dir": "media/form-oneleg-dl/",
+      "date": "2026. 12. 10",
+      "exercise": "원레그 데드리프트",
+      "exercise_en": "Single-Leg Romanian Deadlift",
+      "part": "엉덩이 · 하체",
+      "targets": ["엉덩이(대둔근)", "허벅지 뒤(햄스트링)"],
+      "benefit": "한 다리로 버티며 엉덩이 뒤쪽을 깊게 써서 힙 라인을 올려 줘요",
+      "key_point": "엉덩이를 뒤로 빼면서 상체와 뒷다리가 한 줄로!",
+      "good_points": [
+        {"title": "덤벨은 다리 가까이", "desc": "양손 덤벨이 디딤다리를 따라 가깝게 내려가고 올라왔어요"},
+        {"title": "뒷다리 길게 뻗기", "desc": "들어 올린 다리를 뒤로 쭉 밀어 상체와 일자를 만들었어요"},
+        {"title": "디딤발 무릎 살짝 굽힘", "desc": "디딤 다리 무릎을 잠그지 않고 부드럽게 유지했어요"}
+      ],
+      "primary_muscles": [
+        {"name": "대둔근", "where": "엉덩이"},
+        {"name": "햄스트링", "where": "디딤 다리 허벅지 뒤"}
+      ],
+      "secondary_muscles": "중둔근(엉덩이 옆) · 척추기립근 · 복근",
+      "feel_good": "디딤 다리 엉덩이와 허벅지 뒤가 쭉 늘어나고 당기면 성공",
+      "feel_stop": "허리가 찌릿하거나 디딤 무릎 안쪽이 아프면 바로 멈추기",
+      "steps": [
+        {"title": "한 다리로 서기", "desc": "양손에 덤벨을 들고 디딤발에 체중을 실어요. 무릎은 살짝 굽혀요", "chip": "숨 들이마시기", "media": "step1.jpg"},
+        {"title": "엉덩이 뒤로 빼며 숙이기", "desc": "엉덩이를 뒤로 밀고 뒷다리는 뒤로 길게, 상체와 다리를 한 줄로", "chip": "천천히 3초", "media": "step2.webp", "loop": true},
+        {"title": "엉덩이로 밀며 올라오기", "desc": "디딤발 뒤꿈치로 바닥을 누르며 엉덩이에 힘 주고 일어서요", "chip": "숨 내쉬기", "media": "step3.webp", "loop": true}
+      ],
+      "do": ["골반은 바닥과 수평으로", "등은 곧게, 시선은 바닥 앞쪽", "디딤발 뒤꿈치로 바닥 누르기"],
+      "dont": ["골반이 옆으로 열리며 돌아가기", "허리를 둥글게 말기", "덤벨이 몸에서 멀리 떨어지기"]
+    },
     {
       "id": "db-shoulder-press",
       "dir": "media/form-db-shoulder-press/",
