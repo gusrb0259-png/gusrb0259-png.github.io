@@ -45,7 +45,7 @@
 
 ## 다른 선생님이 자기 Claude로 작업할 때 (2026-11-12 팀장 박현규 "선생님들 GitHub로 개인적으로 수정 가능하게")
 - 이 저장소는 팀장 박현규(GitHub gusrb0259-png) 것. 선생님들(박준형·김애진·장동욱·이예찬·정현식)은 협업자로 초대받아 각자 Claude(클라우드 세션)로 작업할 수 있음. 선생님용 설명서 = Claude Docs "내 Claude로 PT 노트 고치기 — 선생님 설명서".
-- **대화 시작 때 누구인지 확인**: 사용자가 이름을 안 밝혔으면 먼저 "어느 선생님이세요?"라고 물을 것. 박현규 = 팀장(모든 작업 가능).
+- **대화 시작 때 누구인지 확인**: 사용자가 이름을 안 밝혔으면 먼저 "어느 선생님이세요?"라고 물을 것. 단, 팀장 계정에만 있는 pt-note-start 스킬로 시작했으면 팀장이니 묻지 않음. 박현규 = 팀장(모든 작업 가능).
 - 팀장이 아닌 선생님이면:
   - **그 선생님 담당 회원만** 고침. 담당은 data.js `tid`/`trainer`, 폰에서 만든 회원은 창고 coach:roster의 t·profile.trainer, 팀장이 바꾼 건 coach:assign — 저장소만으로 담당을 모르겠으면 선생님에게 "OO 회원님 담당 맞으세요?" 확인. 다른 선생님 회원이면 정중히 거절.
   - 그 선생님이 만드는 새 회원 정식 노트는 data.js에 `trainer: "<이름>"`(tid는 팀장 화면 선생님 관리에서 — 모르면 비움), og.jpg 띠 "담당 <이름> 트레이너".
@@ -110,9 +110,9 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 ## 새 회원 PT 노트 만들기
 0. **PT 시작일을 꼭 받기** (트레이너이 말해줌, "10월"처럼 달만 주면 그 달 15일로). 안 알려주면 물어볼 것. → data.js journey.start
 1. 주소: `m/<이름 로마자>-<랜덤 소문자·숫자 6자>/` (예: jisu-k3x9qa). 추측하기 어렵게.
-2. `m/sample-k7d2qx/index.html`·`manifest.webmanifest` 복사(스크립트 태그 그대로) → 제목·og:title·헤더 문구의 이름, og:image 경로, `<html data-sex>`, theme-color(남 기본 #0A0A0A / 여 기본 #3A1D37), 아이콘 icon-n|w(기본 테마), manifest 색·아이콘 바꾸기. (여자 회원은 기존 여자 회원 jihye-693h3o 폴더를 복사하는 게 쉬움)
-3. data.js 작성 (아래 형식). sex "F"면 핑크 테마·핑크 아이콘 자동.
-4. og.jpg 생성: `python3 _tools/make_og.py m/<주소>/og.jpg "<이름>" N|W "<담당 이름> <직함>"` (여 기본 테마 = W 플럼·모브 + 애프리콧 글자, 2026-11-24) (2026-11-12 — 남 블랙+골드 / 여 오렌지+브라운, 박현규는 "박현규 팀장", 다른 선생님은 "OOO 트레이너", 그룹 PT면 끝에 group).
+2. `m/sample-k7d2qx/index.html`·`manifest.webmanifest` 복사(스크립트 태그 그대로) → 제목·og:title·헤더 문구의 이름, og:image 경로, `<html data-sex>`, theme-color(남 기본 #0E1424 / 여 기본 #0B3550), 아이콘 icon-n|w(기본 테마), manifest 색·아이콘 바꾸기. (여자 회원은 기존 여자 회원 jihye-693h3o 폴더를 복사하는 게 쉬움)
+3. data.js 작성 (아래 형식). 색은 sex에 따라 기본 테마(남 N / 여 W, 맨 아래 2026-11-28 색)로 자동.
+4. og.jpg 생성: `python3 _tools/make_og.py m/<주소>/og.jpg "<이름>" N|W "<담당 이름> <직함>"` (남 기본 테마 = N / 여 기본 테마 = W, 색은 2026-11-28 기준. M·F는 옛 색이라 새 회원에게 쓰지 않음. 박현규는 "박현규 팀장", 다른 선생님은 "OOO 트레이너", 그룹 PT면 끝에 group).
 5. 위 회원 목록 표에 추가하고, coach-co8rde/members.js에도 주소 추가.
 
 ## data.js 형식
@@ -294,7 +294,7 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 - 햄스터 그림(pet "hamster", 기본 이름 햄찌)도 있음 — 처음에 와와햄을 햄스터로 잘못 알아듣고 그린 것, 지금 쓰는 회원 없음. **이름만 바꾸라는 요청이면 그림은 그대로 둘 것.**
 - **돌아다니는 토끼 보니** (2026-11-18 팀장 "이다혜님도 토끼 캐릭터"): 이다혜 data.js `"pet": "bunny", "pet_name": "보니"` — 동욱쌤 쪽 깡충 토끼 펫 코드에 pinkcheck 테마면 홈 마스코트 보니 색(흰 털·갈색 선·노란 헤어밴드)으로 바꿔 칠함(app.js `PET === "bunny" && THM === "pinkcheck"`).
 - **모든 회원 펫 + 감성 한마디** (2026-11-19 팀장 "남자는 멋있는 동물, 여자는 귀여운 동물 랜덤, 누르면 오늘 하루 고생했다 F감성 글귀"): data.js pet이 없으면 회원 주소로 정해지는 랜덤(늘 같은 동물) — 남 wolf 로키·panther 팬텀·doberman 듀크 / 여 cat 모모·bunny 토롱이·puppy 몽이. 늑대·도베르만·강아지 = 이가 그림(dog) 색만 바꿈, 흑표범 = 고양이 그림 색만 바꿈(app.js PCOL). 직접 정하려면 data.js `"pet": "wolf"` 등 + `"pet_name"`, 끄려면 `"pet": "none"`. 누르면 하트 + 화면 아래쪽에 "OO가 전하는 말" 카드(감성 글귀 40개 PQ 중 랜덤, 연달아 같은 것 X, 6.5초 뒤·누르면 닫힘, style.css .petq). 밥 먹기·말풍선 반응은 뺌. 카드 첫 줄에 회원 이름 부르기(2026-11-19 "수업 때처럼 이름 옆에 님") = data.js `call`(채와와 = "채원") 또는 이름에서 성 뺀 것 + "님,"(그룹 PT는 안 부름).
-- 지금 쓰는 회원: 이다혜 pinkcheck(m/dahye-dfpttw) · 채와와 chihuahua(m/chaewon-ryfvmy). 다른 여성 회원은 오렌지 테마 그대로. 코드 style.css 맨 아래 테마 블록, app.js THM·mascot() — 새 테마는 THM 허용 목록·mascot()·exicons STY·style.css 블록 넷 다.
+- 지금 쓰는 회원: 이다혜 pinkcheck(m/dahye-dfpttw) · 채와와 chihuahua(m/chaewon-ryfvmy). 다른 회원은 기본 테마(남 N / 여 W, 2026-11-28 색). 코드 style.css 맨 아래 테마 블록, app.js THM·mascot() — 새 테마는 THM 허용 목록·mascot()·exicons STY·style.css 블록 넷 다.
 
 ## 동욱쌤 사이트 기능 합침 (2026-11-14 팀장 "내 것도 동욱쌤 거처럼, 테마는 그대로")
 - 장동욱 사이트(gymtos-dodang.github.io, GitHub gymtos-dodang/gymtos-dodang.github.io)의 회원 노트 앱 화면을 이 사이트에 합침. 두 사이트 공통 조상 = 그쪽 커밋 e550a3b(2026-11-11 site.js) → app.js·style.css·exicons.js를 3-way 합치기(git merge-file)하고 충돌은 손으로 정리.
@@ -424,14 +424,14 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 - bump_ver.py가 assets/ver.txt에 버전을 씀 → app.js가 열 때 ver.txt(no-store)를 보고 지금 화면의 ?v= 보다 새것이면 한 번 location.reload(). GitHub Pages가 index.html을 최대 10분 캐시해서 "안 바뀌었다"가 생겼음. **코드 고치면 꼭 bump_ver 돌릴 것.**
 - (2026-11-23 "여기도 짐토스 있잖아") 선생님 페이지도 같은 자동 새로고침(coach index.html 맨 위, site.js ?v= 와 ver.txt 비교) + 앱으로 돌아올 때(visibilitychange)도 확인. 선생님 페이지 부제는 "PT NOTE · 담당 회원 n명".
 
-## 여성 기본 테마 = 애프리콧·플럼·모브 (2026-11-24 팀장 "여자 회원님들은 이 색으로, 기본 테마인 사람들만")
+## (옛 색 — 지금 색은 아래 2026-11-28) 여성 기본 테마 = 애프리콧·플럼·모브 (2026-11-24 팀장 "여자 회원님들은 이 색으로, 기본 테마인 사람들만")
 - 애프리콧 #FCA873 · 플럼 #3A1D37 · 모브 #A868A6. data.js theme이 없는 여성 회원만(지금 홍지현·양희란·유은정·송지혜·전소희). 이다혜 pinkcheck·채와와 chihuahua는 예전 그대로.
 - style.css 맨 아래 `:root[data-sex="F"]:not([data-theme])` 변수 덮어쓰기(큰 카드 = 플럼 바탕 + 모브·애프리콧 빛, 버튼·점 = 모브). 그림: app.js icv() = "W" → assets/icons/W(make_icons.py "#A868A6" + smith), assets/food/W(make_diet_web.py), exicons STY.W(모브 사람 + 애프리콧 자극 부위), 홈 화면 앱 아이콘 icon-w-*.png(make_member_icon.py "w"), og.jpg make_og.py W, 회원 index theme-color #3A1D37. 선생님 페이지 여자 회원 동그라미·막대 = 모브.
 - 예전 오렌지(F) 파일은 회원 테마 회원(pinkcheck·chihuahua)이 PNG·아이콘에 아직 쓰니까 지우지 말 것.
 
-## 남성 기본 테마 = 제트 블랙·세룰리언·네온 로즈 (2026-11-24 팀장 "남자는 이 조합으로")
+## (옛 색 — 지금 색은 아래 2026-11-28) 남성 기본 테마 = 제트 블랙·세룰리언·네온 로즈 (2026-11-24 팀장 "남자는 이 조합으로")
 - #0A0A0A · #007BA7 · #FF2D95. data.js theme 없는 남성 회원(지금 백옥규·샘플). style.css 맨 아래 `:root[data-sex="M"]:not([data-theme])` — 큰 카드 블랙 + 세룰리언·로즈 빛, 글자 강조 세룰리언, 도장·점·LED 로즈. 루틴 메인 종목 금색 표시는 규칙이라 그대로.
-- 그림: app.js icv() = "N" → icons/N(make_icons.py "#007BA7" + smith), food/N, exicons STY.N(블랙 사람 + 로즈 자극 부위), icon-n-*.png, og.jpg make_og.py N, 회원 index theme-color #0A0A0A. **새 남자 회원은 icon-n·theme-color #0A0A0A·og N으로.**
+- 그림: app.js icv() = "N" → icons/N(make_icons.py "#007BA7" + smith), food/N, exicons STY.N(블랙 사람 + 로즈 자극 부위), icon-n-*.png, og.jpg make_og.py N, 회원 index theme-color #0A0A0A. **새 남자 회원은 icon-n·theme-color #0E1424·og N으로.**
 - exicons.js svg()가 sex를 F/M만 받던 걸 F·W·N도 받게 고침(P·C 테마 회원은 예전처럼 M 그림 — 건드리지 않음).
 
 ## 이다혜 앱 아이콘 = 분홍 체크 + 덤벨 (2026-11-27 팀장 "이다혜님 핸드폰에 뜨는 아이콘 덤벨로")
