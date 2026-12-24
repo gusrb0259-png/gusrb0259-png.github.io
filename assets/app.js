@@ -2844,7 +2844,7 @@
   }
   var FC_M = "", FD_OPEN = {};
   function fdSet(g, open) {
-    var k = g.id.slice(3); FD_OPEN[k] = open;
+    var k = g.id.slice(3); if (!view.classList.contains("fc-on")) FD_OPEN[k] = open;   /* 부위를 골라 보는 중엔 그 화면에서만 접고 펼침 */
     g.classList.toggle("fold", !open);
     var h = g.querySelector("[data-fdt]"); if (h) h.setAttribute("aria-expanded", open ? "true" : "false");
   }
@@ -3252,8 +3252,11 @@
       Array.prototype.forEach.call(cards, function (a) { a.hidden = !!c && (" " + a.getAttribute("data-cat") + " ").indexOf(" " + c + " ") < 0; });
       Array.prototype.forEach.call(view.querySelectorAll(".fday"), function (g) {   /* 날짜 칸: 고른 부위 복습지가 없으면 숨김 */
         g.hidden = !!c && !g.querySelector(".flist .card-link:not([hidden])");
+        var op = !!c || FD_OPEN[g.id.slice(3)] !== false;   /* 부위를 고르면 펼친 채로 시작, 전체로 돌아오면 원래대로 (2026-12-24 "토글 안 먹어") */
+        g.classList.toggle("fold", !op);
+        var fh = g.querySelector("[data-fdt]"); if (fh) fh.setAttribute("aria-expanded", op ? "true" : "false");
       });
-      view.classList.toggle("fc-on", !!c);   /* 부위 고르면 접힌 날도 다 펼쳐 보여 줌 */
+      view.classList.toggle("fc-on", !!c);   /* 부위를 골라 보는 중 표시 */
       /* 2026-11-20 팀장 "펼쳐도 없어" — 부위 탭(폰에 기억됨)이 골라져 있으면 다른 부위 복습지가 숨는 걸 몰라서, 날짜 목록 위에 알림 + 전체 보기 */
       var fn = view.querySelector(".fc-note"), d0 = view.querySelector(".fday");
       if (c) {
