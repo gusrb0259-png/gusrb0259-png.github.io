@@ -443,6 +443,9 @@ _tools/anatomy_v3.py  인체모형 v3 (자극 부위 그림). build(경로, 앞 
 - 위 2026-11-24 남·여 기본 테마 설명의 색 숫자는 이걸로 바뀜(파일·구조는 그대로 N/W). og.jpg·앱 아이콘·food·exicons STY.N/W 전부 다시 만듦. 테마 회원(pinkcheck·chihuahua)은 그대로.
 - 2026-11-28 "한강 윤슬 느낌"(팀장 사진): 여성 기본 테마 큰 카드(.thero·.hero) = 짙은 회청색 물(#2A3135→#444D52) + 동그란 빛망울(흰 속·분홍/살구/연보라 테두리), 위는 듬성·아래는 촘촘한 띠, 세 겹이 다른 방향으로 흘러 반짝(style.css 맨 아래 yunseul, blur 없음, 화면 밖·움직임 줄이기면 멈춤).
 
-## 블렌더 3D 꾸밈 (2026-12-31 팀장 "블렌더로 꾸미기 … 안 바뀌잖아")
-- 기본 테마 회원(theme·skin 없음)만: 출석 도장(stamp·stamp_on)·오늘 운동 카드 덤벨(dumbbell.webp 24장)·연속 출석 불꽃·12개월 PT 여정 3D 계단 + 핀. 그림 assets/d3/W·N, 코드 app.js d3()·journey3d(), style.css 맨 아래.
-- 바프 모드 그래프·배지·아래 탭 아이콘은 예전 그대로(배지는 회원마다 받은 게 달라 3D 하나로 못 바꿈).
+## 블렌더 3D 꾸밈 (2026-12-31 팀장 "안 바뀌잖아" → "더 디테일하고 완벽하게, 테마 있는 사람들도")
+- 모든 회원(스킨 회원만 예전 그림). 색 4벌 assets/d3/W(여 기본)·N(남 기본)·P(이다혜 pinkcheck)·C(채와와 chihuahua): 출석 도장(stamp·stamp_on) · 오늘 카드 덤벨(24장 움직임, 쉬는 날은 moon) · 출석률 링(ring/00~20 = 5%씩, 숫자는 실제 값) · 불꽃 · PT 여정 계단(새싹·덤벨·트로피) + 핀 · 아래 탭 아이콘(t_home·t_ex·t_food·t_log·t_me).
+- 배지: assets/d3/badge/<배지 id>.webp (공통). 새 배지를 BG_ST에 넣으면 그림도 만들 것(badge_tex.js → badge.py <id> → conv2.py), 없으면 깨진 그림. 못 받은 건 CSS로 회색. 바프 완료 배지만 예전 SVG.
+- 펫: assets/d3/pet/<cat·panther·dog·wolf·doberman·puppy·bunny·boni>.webp = 10칸 그림띠(0~7 걷기·폴짝, 8 앉기, 9 웃는 눈). 햄스터는 예전 SVG. 홈 보니(이다혜) = assets/d3/boni.webp. 채와와 홈 치와와는 트레이너가 준 그림 그대로.
+- 새 회원 테마를 만들면 base4.py 색 한 벌 + conv2.py + app.js d3() 색 글자 추가.
+- 만드는 코드 _tools/blender/(pip install bpy, 작업 폴더 /home/claude/work/b3d 기준). 화면 코드 app.js d3()·journey3d()·bgIcon()·P3, style.css 맨 아래. 바프 모드 그래프는 예전 그대로.

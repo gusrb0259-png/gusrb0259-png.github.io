@@ -118,8 +118,8 @@
     "체스트 프레스 머신": "chest_press", "플랫 벤치프레스 머신": "lying_chest_press", "플랫 벤치 프레스 머신": "lying_chest_press", "힙쓰러스트 머신": "hip_thrust", "몬스터 글루트": "hip_thrust", "몬스터글루트": "hip_thrust", "케이블 힙 킥백": "cable_kickback", "힙 익스텐션": "back_extension"
   };
   function icv() { return THM ? THEME : THEME === "F" ? "W" : "N"; }   /* 기본 테마 그림: 여 W(애프리콧·플럼·모브) · 남 N(블랙·세룰리언·네온 로즈, 2026-11-24) */   /* 2026-11-24 여성 기본 테마(애프리콧·플럼·모브) 그림 = W, 회원 테마(pinkcheck·chihuahua)는 예전 F */
-  /* 블렌더로 만든 3D 꾸밈 (2026-12-31 팀장): assets/d3/W|N — 출석 도장·덤벨·불꽃·PT 여정 계단. 회원 테마(theme)·스킨(skin) 회원은 예전 그림 */
-  function d3(name) { return THM || M.skin ? "" : BASE + "d3/" + icv() + "/" + name + ".webp"; }
+  /* 블렌더로 만든 3D 꾸밈 (2026-12-31 팀장): assets/d3/W|N — 출석 도장·덤벨·불꽃·PT 여정 계단. 2026-12-31 2차: 배지·출석률 링·아래 탭·펫까지, 회원 테마(P·C)도. 스킨(skin) 회원만 예전 그림 */
+  function d3(name) { return M.skin ? "" : BASE + "d3/" + (THM === "pinkcheck" ? "P" : THM === "chihuahua" ? "C" : icv()) + "/" + name + ".webp"; }   /* 색: W 여 기본 · N 남 기본 · P 분홍 체크 · C 치와와 */
   function stillOnly() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
   function iconSrc(key) { return BASE + "icons/" + icv() + "/" + key + ".png"; }
   function iconOf(it) {
@@ -146,6 +146,7 @@
   function mascot() { return THM === "pinkcheck" ? bunny() : THM === "chihuahua" ? wawa() : ""; }
   /* 보니: 직접 디자인한 아기 토끼(긴 귀·헤어밴드·작은 덤벨) */
   function bunny() {
+    if (d3("t_me")) return '<img class="mascot bunny b3d" src="' + BASE + 'd3/boni.webp" alt="">';
     return '<svg class="mascot bunny" viewBox="0 0 100 100" aria-hidden="true">' +
       '<g class="bn-ear"><path d="M34 46C26 30 26 10 33 6c7-3 11 16 10 38z" fill="#FFFFFF" stroke="#7A4636" stroke-width="2.2"/><path d="M35 40c-4-11-4-24 0-27 3-1 5 12 4 26z" fill="#FFC2D6"/></g>' +
       '<g class="bn-ear r"><path d="M58 44c0-22 6-40 13-37 7 4 5 24-4 40z" fill="#FFFFFF" stroke="#7A4636" stroke-width="2.2"/><path d="M62 39c1-14 4-25 7-24 3 2 1 14-4 26z" fill="#FFC2D6"/></g>' +
@@ -237,8 +238,11 @@
     if (PCOL[PVAR]) PCOL[PVAR].forEach(function (c) { wrap.innerHTML = wrap.innerHTML.split(c[0]).join(c[1]); });
     if (PET === "bunny" && THM === "pinkcheck") wrap.innerHTML = wrap.innerHTML   /* 2026-11-18 이다혜님 — 돌아다니는 토끼를 홈 마스코트 '보니' 색으로(흰 털·갈색 선·노란 헤어밴드) */
       .replace(/#B8325A/gi, "#7A4636").replace(/#FFE8EE/gi, "#FFFFFF").replace(/#D6204F/gi, "#FFD54A").replace(/#F7A9BC/gi, "#FFC2D6").replace(/#4A2030/gi, "#4A2A20");
+    /* 2026-12-31 블렌더 3D 펫: assets/d3/pet/<종류>.webp = 10칸 그림띠(0~7 걷기·폴짝, 8 앉기, 9 웃는 눈). _tools/blender/pets.py */
+    var P3 = !M.skin && PET !== "hamster";
+    if (P3) wrap.innerHTML = '<div class="pet sit p3d' + (PET === "bunny" ? " hop" : "") + '"><i style="background-image:url(' + BASE + 'd3/pet/' + (PET === "bunny" && THM === "pinkcheck" ? "boni" : PCOL[PVAR] || PET !== PVAR ? PVAR : PET) + '.webp)"></i></div>';
     document.body.appendChild(wrap);
-    var pet = wrap.firstChild, x = 16, dir = 1, tm = 0, W = PET === "bunny" ? 48 : 52, HOP = PET === "bunny", FLIP = true;
+    var pet = wrap.firstChild, x = 16, dir = 1, tm = 0, W = P3 ? (PET === "bunny" ? 72 : 64) : PET === "bunny" ? 48 : 52, HOP = PET === "bunny", FLIP = true;
     var still = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     function place(ms) { pet.style.transitionDuration = ms + "ms"; pet.style.transform = "translateX(" + x + "px) scaleX(" + (FLIP ? dir : 1) + ")"; }
     place(0);
@@ -461,9 +465,10 @@
     }
   } catch (e) {}
   var tabsIn = document.querySelector(".tabs-in");
+  var T3 = { home: "t_home", routine: "t_ex", diet: "t_food", log: "t_log", me: "t_me" };
   if (tabsIn) {
     tabsIn.innerHTML = TABS.map(function (t) {
-      return '<a href="#' + (t[3] || t[0]) + '" data-tab="' + t[0] + '"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + t[2] + '</svg>' + t[1] + '</a>';
+      return '<a href="#' + (t[3] || t[0]) + '" data-tab="' + t[0] + '">' + (d3(T3[t[0]]) ? '<img class="d3t" src="' + d3(T3[t[0]]) + '" alt="">' : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">' + t[2] + '</svg>') + t[1] + '</a>';
     }).join("");
     tabsIn.style.gridTemplateColumns = "repeat(" + TABS.length + ", 1fr)";
   }
@@ -709,18 +714,18 @@
       '<p class="bp-cap">2단계에 근육을 꽉 채우고, 3단계에 지방만 걷어내 촬영날 가장 선명한 몸을 만들어요. 선은 개념 그래프예요 (실측 아님).</p></div>';
   }
   function curveY(m) { return 0.06 + 0.86 / (1 + Math.exp(-(m - 4.3) / 1.15)); }
-  /* 3D 계단: 그림(1040×560) 위에 글자·핀을 % 위치로. 가로 0개월 7.14% ~ 12개월 92.86%, 계단 윗면 높이는 바닥에서 39.56 / 53.48 / 67.4% */
+  /* 3D 계단: 그림(1040×620) 위에 글자·핀을 % 위치로. 가로 0개월 7.14% ~ 12개월 92.86%, 계단 윗면 높이는 바닥에서 35.4 / 48.4 / 61.5% (_tools/blender/props.py journey) */
   function journey3d(now) {
     var X = function (m) { return 7.14 + m / 12 * 85.72; };
     var at = function (x, y, cls, txt) { return '<span class="' + cls + '" style="left:' + x + '%;bottom:' + y + '%">' + txt + '</span>'; };
-    var st = [[14.29, 26.5], [39.29, 33], [75, 40]];
+    var st = [[14.29, 19.4], [39.29, 25.5], [75, 32]];
     var h = '<img class="j3-bg" src="' + d3("journey") + '" alt="">';
     STAGES.forEach(function (s, i) { h += at(st[i][0], st[i][1], "j3-st s" + s.no + (now && s === now.stage ? " cur" : ""), "<small>" + s.no + "단계</small>" + s.short); });
-    [0, 2, 7, 12].forEach(function (m) { h += at(X(m), 8, "j3-x", m === 0 ? "시작" : m + "개월"); });
+    [0, 2, 7, 12].forEach(function (m) { h += at(X(m), 5.5, "j3-x", m === 0 ? "시작" : m + "개월"); });
     if (now) {
-      var m = Math.max(0, Math.min(12, now.m)), top = m < 2 ? 39.56 : m < 7 ? 53.48 : 67.4, x = X(m);
+      var m = Math.max(0, Math.min(12, now.m)), top = m < 2 ? 35.4 : m < 7 ? 48.4 : 61.5, x = X(m);
       h += '<img class="j3-pin" src="' + d3("pin") + '" alt="" style="left:' + x + '%;bottom:' + (top - 1) + '%">' +
-        at(Math.max(20, Math.min(70, x)), top + 26, "j3-now", "지금 여기 · " + (now.month || 1) + "개월차");
+        at(Math.max(20, Math.min(70, x)), top + 30, "j3-now", "지금 여기 · " + (now.month || 1) + "개월차");
     }
     return '<div class="jchart"><div class="j3" role="img" aria-label="12개월 PT 여정: 1단계 기초(1~2개월), 2단계 변화(2~7개월), 3단계 자립(7~12개월)' + (now ? ', 지금 ' + (now.month || 1) + '개월차' : '') + '">' + h + '</div>' +
       '<p class="jc-cap">한 계단씩 올라가요. 처음엔 천천히, 어느 순간 확 달라져요. 회원님마다 속도는 달라요.</p></div>';
@@ -933,9 +938,11 @@
       var k = ymd(d), c = attHas(a, k) ? "on" : (!ROT && !isWorkoutDay(d)) ? "rest" : "";
       wk += '<span class="' + c + (k === today ? ' today' : '') + '"></span>';
     }
-    return '<div class="hwid" id="hwid"><a class="hw" href="#goal"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="' + R + '" fill="none" stroke="var(--hw-track)" stroke-width="7"/>' +
+    var ri = m.rate <= 0 ? 0 : m.rate >= 100 ? 20 : Math.max(1, Math.min(19, Math.round(m.rate / 5)));
+    var h3 = d3("ring/" + pad2(ri)) ? '<img class="ring d3rg" src="' + d3("ring/" + pad2(ri)) + '" alt="">' : "";
+    return '<div class="hwid" id="hwid"><a class="hw" href="#goal">' + (h3 || '<svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="' + R + '" fill="none" stroke="var(--hw-track)" stroke-width="7"/>' +
       (m.rate > 0 ? '<circle cx="27" cy="27" r="' + R + '" fill="none" stroke="var(--seal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (m.rate >= 100 ? C.toFixed(1) + ' 0' : len.toFixed(1) + ' ' + C.toFixed(1)) + '" transform="rotate(-90 27 27)"/>' : '') +
-      '</svg><span><small>이번 달 출석률</small><b>' + m.rate + '<i>%</i></b></span></a>' +
+      '</svg>') + '<span><small>이번 달 출석률</small><b>' + m.rate + '<i>%</i></b></span></a>' +
       '<a class="hw col" href="#goal-badges"><small>연속 출석</small>' + (s > 0 && d3("flame") ? '<img class="d3fl" src="' + d3("flame") + '" alt="">' : '') + '<b>' + s + '<i>회</i></b><span class="wk" aria-label="이번 주 출석">' + wk + '</span></a></div>';
   }
   function homeInfo() {   /* 홈 작은 위젯 2칸 (2026-11-12 "공지·최근 복습지도 출석률 칸처럼"): 선생님 공지 / 최근 자세 복습지 */
@@ -1887,6 +1894,13 @@
   function bgIcon(b) {   /* 84×72 에나멜 핀 */
     var on = !!b.on, u = "bx" + (++bgUid), sh = b.sh || "circle", lv = b.lv || 1, sp = !!b.sp, fx = on ? " " + (b.fx || "") + " " : " ", CY = 30;
     function has(k) { return fx.indexOf(" " + k + " ") >= 0; }
+    if (!sp && BG_ST[b.id] && !M.skin) {   /* 2026-12-31 블렌더 3D 메달(assets/d3/badge/<id>.webp, _tools/blender/badge.py). 못 받은 건 회색으로 */
+      var c3 = "D"; for (var k3 in BG_PAL) if (BG_PAL[k3] === b.col) c3 = k3;
+      return '<span class="bdg bx b3' + (on ? ' on' : '') + '" style="--bgc:' + bgRgb(on ? BG_EN[c3][c3 === "D" || c3 === "N" ? 1 : 0] : "#BBBBBB") + '">' +
+        (has("pulse") ? '<span class="bdx-glow" aria-hidden="true"></span>' : '') + (has("spin") ? '<span class="bdx-ring" aria-hidden="true"></span>' : '') +
+        '<img class="bdg-s' + (has("float") ? " bdx-float" : has("beat") ? " bdx-beat" : "") + '" src="' + BASE + 'd3/badge/' + b.id + '.webp" alt="" width="75" height="87" decoding="async">' +
+        (b.sm != null ? '<span class="bdg-m' + (on ? '' : ' off') + '">' + b.sm + '</span>' : '') + '</span>';
+    }
     var key = "D"; if (!sp && b.col) for (var k in BG_PAL) if (BG_PAL[k] === b.col) key = k;
     var c = on ? (sp ? BG_EN.SP : BG_EN[key]) : BG_OFF, hsh = 0; for (var i = 0; i < b.id.length; i++) hsh = (hsh * 31 + b.id.charCodeAt(i)) % 997;
     var R = sh === "circle" || sh === "scallop" ? 29 : 27.6, RI = R * 0.925, wire = on ? "url(#" + u + "w)" : "#CBC6C6";
@@ -2651,8 +2665,8 @@
     }).join("") + '</ul>';
   }
   function todayHero(k, d) {
-    var h = todayHeroBase(k, d), src = d && !d.rest && !d.cardio_only ? d3(stillOnly() ? "dumbbell_still" : "dumbbell") : "";
-    return src ? h.replace('<div class="thero">', '<div class="thero d3on"><img class="d3db" src="' + src + '" alt="">') : h;
+    var h = todayHeroBase(k, d), src = d && d.rest ? d3("moon") : d3(stillOnly() ? "dumbbell_still" : "dumbbell");
+    return src ? h.replace('<div class="thero">', '<div class="thero d3on"><img class="d3db' + (d && d.rest ? " moon" : "") + '" src="' + src + '" alt="">') : h;
   }
   function todayHeroBase(k, d) {   /* 홈 오늘 운동 큰 카드 (남 블랙 / 여 핑크레드) */
     var go = function (t) { return '<a class="th-go" href="#routine-' + k + '">' + t + '</a>'; };
