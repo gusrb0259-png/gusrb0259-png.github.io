@@ -118,6 +118,9 @@
     "체스트 프레스 머신": "chest_press", "플랫 벤치프레스 머신": "lying_chest_press", "플랫 벤치 프레스 머신": "lying_chest_press", "힙쓰러스트 머신": "hip_thrust", "몬스터 글루트": "hip_thrust", "몬스터글루트": "hip_thrust", "케이블 힙 킥백": "cable_kickback", "힙 익스텐션": "back_extension"
   };
   function icv() { return THM ? THEME : THEME === "F" ? "W" : "N"; }   /* 기본 테마 그림: 여 W(애프리콧·플럼·모브) · 남 N(블랙·세룰리언·네온 로즈, 2026-11-24) */   /* 2026-11-24 여성 기본 테마(애프리콧·플럼·모브) 그림 = W, 회원 테마(pinkcheck·chihuahua)는 예전 F */
+  /* 블렌더로 만든 3D 꾸밈 (2026-12-31 팀장): assets/d3/W|N — 출석 도장·덤벨·불꽃·PT 여정 계단. 회원 테마(theme)·스킨(skin) 회원은 예전 그림 */
+  function d3(name) { return THM || M.skin ? "" : BASE + "d3/" + icv() + "/" + name + ".webp"; }
+  function stillOnly() { return !!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches); }
   function iconSrc(key) { return BASE + "icons/" + icv() + "/" + key + ".png"; }
   function iconOf(it) {
     if (it.icon) return it.icon;
@@ -706,8 +709,25 @@
       '<p class="bp-cap">2단계에 근육을 꽉 채우고, 3단계에 지방만 걷어내 촬영날 가장 선명한 몸을 만들어요. 선은 개념 그래프예요 (실측 아님).</p></div>';
   }
   function curveY(m) { return 0.06 + 0.86 / (1 + Math.exp(-(m - 4.3) / 1.15)); }
+  /* 3D 계단: 그림(1040×560) 위에 글자·핀을 % 위치로. 가로 0개월 7.14% ~ 12개월 92.86%, 계단 윗면 높이는 바닥에서 39.56 / 53.48 / 67.4% */
+  function journey3d(now) {
+    var X = function (m) { return 7.14 + m / 12 * 85.72; };
+    var at = function (x, y, cls, txt) { return '<span class="' + cls + '" style="left:' + x + '%;bottom:' + y + '%">' + txt + '</span>'; };
+    var st = [[14.29, 26.5], [39.29, 33], [75, 40]];
+    var h = '<img class="j3-bg" src="' + d3("journey") + '" alt="">';
+    STAGES.forEach(function (s, i) { h += at(st[i][0], st[i][1], "j3-st s" + s.no + (now && s === now.stage ? " cur" : ""), "<small>" + s.no + "단계</small>" + s.short); });
+    [0, 2, 7, 12].forEach(function (m) { h += at(X(m), 8, "j3-x", m === 0 ? "시작" : m + "개월"); });
+    if (now) {
+      var m = Math.max(0, Math.min(12, now.m)), top = m < 2 ? 39.56 : m < 7 ? 53.48 : 67.4, x = X(m);
+      h += '<img class="j3-pin" src="' + d3("pin") + '" alt="" style="left:' + x + '%;bottom:' + (top - 1) + '%">' +
+        at(Math.max(20, Math.min(70, x)), top + 26, "j3-now", "지금 여기 · " + (now.month || 1) + "개월차");
+    }
+    return '<div class="jchart"><div class="j3" role="img" aria-label="12개월 PT 여정: 1단계 기초(1~2개월), 2단계 변화(2~7개월), 3단계 자립(7~12개월)' + (now ? ', 지금 ' + (now.month || 1) + '개월차' : '') + '">' + h + '</div>' +
+      '<p class="jc-cap">한 계단씩 올라가요. 처음엔 천천히, 어느 순간 확 달라져요. 회원님마다 속도는 달라요.</p></div>';
+  }
   function journeyChart(now) {
     if (BP) return journeyChartBP(now);
+    if (d3("journey")) return journey3d(now);
     var X = function (m) { return 26 + m * 25; }, Y = function (v) { return 156 - v * 118; };
     var bands = STAGES.map(function (s, i) {
       var cur = now && s === now.stage;
@@ -879,6 +899,7 @@
   var ST_OFF = ["문을 열고 들어온 순간부터 운동이에요", "오늘의 나에게 도장 하나 꾹 찍어줘요", "가장 어려운 건 오는 것, 이미 반은 왔어요", "오늘 찍은 도장이 다음 달 몸이 돼요"];
   function attSeal(on, now, tm) {
     var md = pad2(now.getMonth() + 1) + "." + pad2(now.getDate());
+    if (d3("stamp")) return '<img class="d3s" src="' + d3(on ? "stamp_on" : "stamp") + '" alt="">';
     if (on) return '<svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="33" fill="var(--seal)"/>' +
       '<circle cx="36" cy="36" r="28.5" fill="none" stroke="#fff" stroke-width="1.4" opacity=".75"/>' +
       '<text x="36" y="23.5" text-anchor="middle" font-size="7.5" font-weight="900" fill="#fff" letter-spacing="1.5" opacity=".85">JK</text>' +
@@ -915,7 +936,7 @@
     return '<div class="hwid" id="hwid"><a class="hw" href="#goal"><svg class="ring" viewBox="0 0 54 54" aria-hidden="true"><circle cx="27" cy="27" r="' + R + '" fill="none" stroke="var(--hw-track)" stroke-width="7"/>' +
       (m.rate > 0 ? '<circle cx="27" cy="27" r="' + R + '" fill="none" stroke="var(--seal)" stroke-width="7" stroke-linecap="round" stroke-dasharray="' + (m.rate >= 100 ? C.toFixed(1) + ' 0' : len.toFixed(1) + ' ' + C.toFixed(1)) + '" transform="rotate(-90 27 27)"/>' : '') +
       '</svg><span><small>이번 달 출석률</small><b>' + m.rate + '<i>%</i></b></span></a>' +
-      '<a class="hw col" href="#goal-badges"><small>연속 출석</small><b>' + s + '<i>회</i></b><span class="wk" aria-label="이번 주 출석">' + wk + '</span></a></div>';
+      '<a class="hw col" href="#goal-badges"><small>연속 출석</small>' + (s > 0 && d3("flame") ? '<img class="d3fl" src="' + d3("flame") + '" alt="">' : '') + '<b>' + s + '<i>회</i></b><span class="wk" aria-label="이번 주 출석">' + wk + '</span></a></div>';
   }
   function homeInfo() {   /* 홈 작은 위젯 2칸 (2026-11-12 "공지·최근 복습지도 출석률 칸처럼"): 선생님 공지 / 최근 자세 복습지 */
     var n = (M.notices || [])[0], f = M.forms[0], nNew = n && nUnseen().length > 0;
@@ -2629,7 +2650,11 @@
         (it.tag ? ' ' + tagChip(it.tag) : '') + '</li>';
     }).join("") + '</ul>';
   }
-  function todayHero(k, d) {   /* 홈 오늘 운동 큰 카드 (남 블랙 / 여 핑크레드) */
+  function todayHero(k, d) {
+    var h = todayHeroBase(k, d), src = d && !d.rest && !d.cardio_only ? d3(stillOnly() ? "dumbbell_still" : "dumbbell") : "";
+    return src ? h.replace('<div class="thero">', '<div class="thero d3on"><img class="d3db" src="' + src + '" alt="">') : h;
+  }
+  function todayHeroBase(k, d) {   /* 홈 오늘 운동 큰 카드 (남 블랙 / 여 핑크레드) */
     var go = function (t) { return '<a class="th-go" href="#routine-' + k + '">' + t + '</a>'; };
     var top = function (eye, title, sub) { return '<div><div class="th-eye">' + eye + '</div><h2>' + title + '</h2>' + (sub ? '<p class="th-sub">' + sub + '</p>' : '') + '</div>'; };
     var label = ROT ? dayName(k) : DAY_KO[k] + "요일";
